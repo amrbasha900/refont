@@ -1,0 +1,81 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-07-13 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_font",
+  "font_family",
+  "base_font_size",
+  "column_break_1",
+  "preview_html",
+  "section_info",
+  "info_html"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_font",
+   "fieldtype": "Section Break",
+   "label": "إعدادات الخط"
+  },
+  {
+   "fieldname": "font_family",
+   "fieldtype": "Select",
+   "label": "الخط",
+   "options": "IBM Plex Sans Arabic\nTajawal\nCairo\nAlmarai\nChanga\nEl Messiri\nReadex Pro\nNoto Kufi Arabic\nAmiri\nReem Kufi\nMarkazi Text\nLateef",
+   "default": "IBM Plex Sans Arabic",
+   "reqd": 1,
+   "description": "اختر خط النظام من حزمة خطوط Google العربية"
+  },
+  {
+   "fieldname": "base_font_size",
+   "fieldtype": "Int",
+   "label": "حجم الخط الأساسي (px)",
+   "default": "14",
+   "description": "اتركه 14 للحجم الافتراضي"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "preview_html",
+   "fieldtype": "HTML",
+   "label": "معاينة"
+  },
+  {
+   "fieldname": "section_info",
+   "fieldtype": "Section Break",
+   "label": ""
+  },
+  {
+   "fieldname": "info_html",
+   "fieldtype": "HTML",
+   "options": "<div style='padding:12px 16px;background:#eef4ff;border-right:4px solid #2563eb;border-radius:8px;font-size:13px;color:#1f2d3d;line-height:1.9;'>بعد حفظ الخط، حدّث الصفحة (Ctrl+Shift+R) لرؤية التغيير على كامل النظام. يُطبَّق الخط تلقائياً على لوحة التحكم والموقع.</div>"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-07-13 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "ReFont",
+ "name": "ReFont Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

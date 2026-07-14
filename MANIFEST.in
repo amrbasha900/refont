@@ -1,0 +1,16 @@
+include MANIFEST.in
+include requirements.txt
+include *.json
+include *.md
+include *.txt
+recursive-include refont *.css
+recursive-include refont *.csv
+recursive-include refont *.html
+recursive-include refont *.ico
+recursive-include refont *.js
+recursive-include refont *.json
+recursive-include refont *.md
+recursive-include refont *.png
+recursive-include refont *.py
+recursive-include refont *.svg
+recursive-include refont *.txt
