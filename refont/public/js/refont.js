@@ -14,8 +14,11 @@
     }
 
     function loadReFont() {
-        // يعمل في الـ Desk (frappe متاح) والموقع
-        if (typeof frappe !== 'undefined' && frappe.call) {
+        // لا تستدعي API إلا إذا كان المستخدم مسجّل دخوله
+        if (typeof frappe === 'undefined' || !frappe.session || !frappe.session.user) return;
+        if (frappe.session.user === 'Guest') return;
+
+        if (frappe.call) {
             frappe.call({
                 method: 'refont.refont.doctype.refont_settings.refont_settings.get_font',
                 callback: function (r) {
@@ -24,22 +27,21 @@
                     }
                 }
             });
-        } else {
-            // الموقع بدون frappe.call — نجلب عبر API
-            fetch('/api/method/refont.refont.doctype.refont_settings.refont_settings.get_font')
-                .then(function (res) { return res.json(); })
-                .then(function (data) {
-                    if (data && data.message) {
-                        applyReFont(data.message.font_family, data.message.base_font_size);
-                    }
-                })
-                .catch(function () {});
         }
     }
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', loadReFont);
-    } else {
+    // ننتظر حتى يتحمّل frappe بالكامل
+    function init() {
+        if (typeof frappe === 'undefined' || !frappe.session) {
+            setTimeout(init, 300);
+            return;
+        }
         loadReFont();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () { setTimeout(init, 300); });
+    } else {
+        setTimeout(init, 300);
     }
 })();
